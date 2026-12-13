@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/index-BMYbY3jU.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-xyJ8tzlY.css">
+  <script type="module" crossorigin src="./assets/index-DU9KI08r.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DojioGaF.css">
 </head>
 <body data-mode="start">
   <div id="app">
@@ -54,6 +54,7 @@
       <div id="sidebar" class="card">
         <button data-act="budget" title="Ngân sách & chính sách"><i data-icon="wallet"></i></button>
         <button data-act="layers" title="Lớp phủ thông tin"><i data-icon="layers"></i></button>
+        <button data-act="online" title="Chơi online: bảng xếp hạng, ghé thăm thôn"><i data-icon="globe"></i><i class="dot" id="onlineDot"></i></button>
         <button data-act="walk" title="Đi bộ trong xóm"><i data-icon="walk"></i></button>
         <button data-act="cinema" title="Chế độ ngắm cảnh"><i data-icon="video"></i></button>
         <button data-act="sinhhoat" title="Sinh hoạt: trend, hộp mù, mini game"><i data-icon="lantern"></i></button>
@@ -126,6 +127,15 @@
     </div>
 
     <!-- ======= NGẮM CẢNH / MÁY BAY ======= -->
+    <div id="visitBar" class="card">
+      <div class="vb-info"><small>Đang ghé thăm</small><b id="vbName"></b><span id="vbSub"></span></div>
+      <div class="vb-btns">
+        <button class="btn" id="vbLike" title="Thả tim"><i data-icon="heart"></i> <span>0</span></button>
+        <button class="btn" id="vbMsg" title="Lời nhắn"><i data-icon="mail"></i> <span>Lời nhắn</span></button>
+        <button class="btn" id="vbWalk" title="Đi dạo"><i data-icon="walk"></i> <span>Đi dạo</span></button>
+        <button class="btn primary" id="vbHome" title="Về thôn mình"><i data-icon="home"></i> <span>Về thôn mình</span></button>
+      </div>
+    </div>
     <div id="cineBar"><b id="cineName"></b><span id="cineDate"></span><button id="cineExit"><i data-icon="close"></i> Thoát</button></div>
     <div id="planeBar" class="card">
       <span><i data-icon="plane"></i> Đang bám theo:</span><b id="planeName"></b>

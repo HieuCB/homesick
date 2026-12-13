@@ -1,7 +1,7 @@
 // Service worker: lưu game vào máy để mở được cả khi không có mạng.
 // Trang chính lấy bản mới từ mạng trước (để luôn cập nhật), mất mạng thì dùng bản đã lưu;
 // các file js/css/hình/phông chữ lấy bản đã lưu trước rồi cập nhật ngầm.
-const CACHE = 'thanh-son-v50';
+const CACHE = 'thanh-son-v51';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
@@ -23,6 +23,8 @@ self.addEventListener('fetch', (e) => {
   const sameOrigin = url.origin === location.origin;
   const isFont = url.hostname.endsWith('googleapis.com') || url.hostname.endsWith('gstatic.com');
   if (!sameOrigin && !isFont) return;
+  // địa chỉ máy chủ online luôn đọc mới từ mạng
+  if (url.pathname.endsWith('/server.json')) return;
 
   if (req.mode === 'navigate') {
     e.respondWith(
